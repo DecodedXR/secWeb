@@ -93,7 +93,7 @@ def boilertools(courses):
         except Exception:
             o = None
         time.sleep(.2)
-        if not o or not o.get("course"):
+        if not o or not o.get("course") or o["course"].get("gpa") is None:   # no grades yet (new course)
             continue
         c = o["course"]
         terms = [t for t in (o.get("termStats") or {}).values() if t["gpa"] is not None]
